@@ -1,0 +1,25 @@
+﻿@model  QRCODE_MLC.Models.QrModel
+@{
+    Layout = null;
+    ViewBag.Title = "PrintQr";
+    var strAtr = "@";
+}
+
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>S K Chauhan || MLC</title>
+    <link href="~/css/css2.css" rel="stylesheet" />
+    <script src="~/Scripts/jquery-3.4.1.min.js"></script>
+</head>
+<body style="-webkit-print-color-adjust: exact !important;">
+
+    <div style="max-width: 104px; margin: 0 auto; border: 2px solid; background-size: 95%; background-position: center;">
+        <a download="@Model.Name" href="@Model.QrURL" title="ImageName">
+            <img src="@Model.QrURL" alt="logo" width="100px" download>
+        </a>
+        
+    </div>
+</body>
+</html>
