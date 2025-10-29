@@ -12,95 +12,124 @@
 <script src="~/Scripts/jquery-3.4.1.min.js"></script>
 
 
-    <div class="page-content">
-        <div class="form-v10-content">
-            @using (Html.BeginForm("Index", "Qrgenerator", FormMethod.Post, new { @class = "form-detail", autocomplete = "off", enctype = "multipart/form-data", target = "_blank" }))
-            {
-                <div class="form-left">
-                    <h2>Geology & Mining Unit</h2>
-                    <div class="form-row">
-                        @Html.TextBoxFor(m => m.GSTIN, new { placeholder = "GSTIN", @class = "input-text alfaCaps" })
+<div class="page-content">
+    <div class="form-v10-content">
+        @using (Html.BeginForm("Index", "Qrgenerator", FormMethod.Post, new { @class = "form-detail", autocomplete = "off", enctype = "multipart/form-data", target = "_blank" }))
+        {
+            <div class="form-left">
+                <h2>Geology & Mining Unit</h2>
+                <div class="form-row">
+                    @Html.TextBoxFor(m => m.GSTIN, new { placeholder = "GSTIN", @class = "input-text alfaCaps" })
+                </div>
+                <div class="form-row">
+                    @Html.TextBoxFor(m => m.RegistrationNo, new { placeholder = "Registration No", @class = "input-text alfaCaps" })
+                </div>
+                <div class="form-group">
+                    <div class="form-row form-row-1">
+                        @Html.TextBoxFor(m => m.OnwerName1, new { placeholder = "Onwer Name", @class = "input-text alfaCaps" })
                     </div>
-                    <div class="form-row">
-                        @Html.TextBoxFor(m => m.RegistrationNo, new { placeholder = "Registration No", @class = "input-text alfaCaps" })
-                    </div>
-                    <div class="form-group">
-                        <div class="form-row form-row-1">
-                            @Html.TextBoxFor(m => m.OnwerName1, new { placeholder = "Onwer Name", @class = "input-text alfaCaps" })
-                        </div>
-                        <div class="form-row form-row-2">
-                            @Html.TextBoxFor(m => m.OnwerName2, new { placeholder = "Onwer Name", @class = "input-text alfaCaps" })
-                        </div>
-                    </div>
-
-                    <div class="form-row">
-                        @Html.TextBoxFor(m => m.FormNo, new { placeholder = "Form No", @class = "input-text alfaCaps" })
-                    </div>
-                    <div class="form-row">
-                        @Html.TextBoxFor(m => m.DateTime, new { placeholder = "Date and Time", @class = "input-text" })
-                    </div>
-                    <div class="form-row">
-                        @Html.TextBoxFor(m => m.LeaseAddress, new { placeholder = "Lease Address", @class = "input-text" })
-                    </div>
-                    <div class="form-row">
-                        <b>Valid Up to Time Change</b>
-                    </div>
-                    <div class="form-row">
-                        @Html.TextBoxFor(m => m.ValidUpto, new { placeholder = "Valid Upto", @class = "input-text", @type = "datetime-local", required = "required" })
+                    <div class="form-row form-row-2">
+                        @Html.TextBoxFor(m => m.OnwerName2, new { placeholder = "Onwer Name", @class = "input-text alfaCaps" })
                     </div>
                 </div>
-                <div class="form-right">
-                    <h2>Geology & Mining Unit</h2>
-                    <div class="form-row">
-                        @Html.TextBoxFor(m => m.TypeOfVehicle, new { placeholder = "Type of Vehicle", @class = "input-text" })
-                    </div>
-                    <div class="form-row">
-                        @Html.TextBoxFor(m => m.RegistrationOfVehicle, new { placeholder = "Registration No of Vehicle", @class = "input-text alfaCaps" })
-                    </div>
-                    <div class="form-row">
-                        @Html.TextBoxFor(m => m.NameOfDriver, new { placeholder = "Name of Driver", @class = "input-text alfaCaps" })
-                    </div>
-                    <div class="form-row">
-                        @Html.TextBoxFor(m => m.NameOfMineral, new { placeholder = "Name of Mineral", @class = "input-text" })
-                    </div>
-                    <div class="form-row">
-                        @Html.TextBoxFor(m => m.WeightOfMineral, new { placeholder = "Weight of Mineral", @class = "input-text" })
-                    </div>
-                    <div class="form-row">
-                        @Html.TextBoxFor(m => m.SaleValueTax, new { placeholder = "Sale Value/Approximate Value Including Tax", @class = "input-text number", @maxlength = 15 })
-                    </div>
-                    <div class="form-group">
-                        <div class="form-row form-row-3">
-                            @Html.TextBoxFor(m => m.CGST, new { placeholder = "CGST @ 2.50%", @class = "input-text", @readonly = true })
-                        </div>
-                        <div class="form-row form-row-3">
-                            @Html.TextBoxFor(m => m.SGST, new { placeholder = "SGST @ 2.50%", @class = "input-text", @readonly = true })
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        @Html.TextBoxFor(m => m.NameOfPurchaser, new { placeholder = "Name of Purchaser", @class = "input-text alfaCaps" })
-                    </div>
-                    <div class="form-row">
-                        @Html.TextBoxFor(m => m.Destination, new { placeholder = "Destination", @class = "input-text alfaCaps" })
-                    </div>
-                    <div class="form-row">
-                        @Html.TextBoxFor(m => m.AddressOfDestination, new { placeholder = "Address of Destination", @class = "input-text" })
-                    </div> 
-                    <div class="form-row">
-                        @Html.TextBoxFor(m => m.TotalTravelDistance, new { placeholder = "Total Travel Distance", @class = "input-text" })
-                    </div>
-                     <div class="form-row">
-                        @Html.TextBoxFor(m => m.PaybleMineralRollingCess, new { placeholder = "Payble Mineral Rolling Cess", @class = "input-text" })
-                    </div>
 
-                    <div class="form-row-last">
-                        <input type="submit" name="register" class="register" value="QR" tabindex="-1">
-                        <input type="button" id="btnQrImage" name="register" class="register" value="QR Image" tabindex="-1">
+                <div class="form-row">
+                    @Html.TextBoxFor(m => m.FormNo, new { placeholder = "Form No", @class = "input-text alfaCaps" })
+                </div>
+                <div class="form-row">
+                    @Html.TextBoxFor(m => m.DateTime, new { placeholder = "Date and Time", @class = "input-text" })
+                </div>
+                <div class="form-row">
+                    @Html.TextBoxFor(m => m.LeaseAddress, new { placeholder = "Lease Address", @class = "input-text" })
+                </div>
+                <div class="form-row">
+                    <b>Valid Up to Time Change</b>
+                </div>
+                <div class="form-row">
+                    @Html.TextBoxFor(m => m.ValidUpto, new { placeholder = "Valid Upto", @class = "input-text", @type = "datetime-local", required = "required" })
+                </div>
+                <div class="form-row">
+                    @Html.DropDownListFor(m => m.IsPayable,
+                    new List<SelectListItem>
+                    {
+                        new SelectListItem { Text = "Payable Royalty", Value = "Royalty", Selected = true },
+                        new SelectListItem { Text = "Payable Mineral", Value = "Mineral" }
+                    },
+                    "-- Select Payable Type --",
+                    new { required = "required", @class = "form-control" })
+                </div>
+
+            </div>
+            <div class="form-right">
+                <h2>Geology & Mining Unit</h2>
+                <div class="form-row">
+                    @Html.TextBoxFor(m => m.TypeOfVehicle, new { placeholder = "Type of Vehicle", @class = "input-text" })
+                </div>
+                <div class="form-row">
+                    @Html.TextBoxFor(m => m.RegistrationOfVehicle, new { placeholder = "Registration No of Vehicle", @class = "input-text alfaCaps" })
+                </div>
+                <div class="form-row">
+                    @Html.TextBoxFor(m => m.NameOfDriver, new { placeholder = "Name of Driver", @class = "input-text alfaCaps" })
+                </div>
+                <div class="form-row">
+                    @Html.TextBoxFor(m => m.NameOfMineral, new { placeholder = "Name of Mineral", @class = "input-text" })
+                </div>
+                <div class="form-row">
+                    @Html.DropDownListFor(m => m.IsFormType,
+                    new List<SelectListItem>
+                    {
+                        new SelectListItem { Text = "Form J", Value = "FormJ", Selected = true },
+                        new SelectListItem { Text = "Form MM11", Value = "FormM" }
+                    },
+                    "-- Select Form Type --",
+                    new { required = "required", @class = "form-control" })
+                </div>
+                <div class="form-group">
+                    <div class="form-row form-row-3">
+                        @Html.TextBoxFor(m => m.Amount1, new { placeholder = "Amount 1", @class = "input-text number" })
+                    </div>
+                    <div class="form-row form-row-3">
+                        @Html.TextBoxFor(m => m.Amount2, new { placeholder = "Amount 2", @class = "input-text number" })
                     </div>
                 </div>
-            }
-        </div>
+                <div class="form-row">
+                    @Html.TextBoxFor(m => m.WeightOfMineral, new { placeholder = "Weight of Mineral", @class = "input-text" })
+                </div>
+                <div class="form-row">
+                    @Html.TextBoxFor(m => m.SaleValueTax, new { placeholder = "Sale Value/Approximate Value Including Tax", @class = "input-text number", @maxlength = 15 })
+                </div>
+                <div class="form-group">
+                    <div class="form-row form-row-3">
+                        @Html.TextBoxFor(m => m.CGST, new { placeholder = "CGST @ 2.50%", @class = "input-text", @readonly = true })
+                    </div>
+                    <div class="form-row form-row-3">
+                        @Html.TextBoxFor(m => m.SGST, new { placeholder = "SGST @ 2.50%", @class = "input-text", @readonly = true })
+                    </div>
+                </div>
+                <div class="form-row">
+                    @Html.TextBoxFor(m => m.NameOfPurchaser, new { placeholder = "Name of Purchaser", @class = "input-text alfaCaps" })
+                </div>
+                <div class="form-row">
+                    @Html.TextBoxFor(m => m.Destination, new { placeholder = "Destination", @class = "input-text alfaCaps" })
+                </div>
+                <div class="form-row">
+                    @Html.TextBoxFor(m => m.AddressOfDestination, new { placeholder = "Address of Destination", @class = "input-text" })
+                </div>
+                <div class="form-row">
+                    @Html.TextBoxFor(m => m.TotalTravelDistance, new { placeholder = "Total Travel Distance", @class = "input-text" })
+                </div>
+                <div class="form-row">
+                    @Html.TextBoxFor(m => m.PaybleMineralRollingCess, new { placeholder = "Payble Mineral Rolling Cess", @class = "input-text number" })
+                </div>
+
+                <div class="form-row-last">
+                    <input type="submit" name="register" class="register" value="QR" tabindex="-1">
+                    <input type="button" id="btnQrImage" name="register" class="register" value="QR Image" tabindex="-1">
+                </div>
+            </div>
+        }
     </div>
+</div>
 
 <script>
     function langName(evt, name) {
@@ -117,7 +146,7 @@
         evt.currentTarget.className += " active";
     }
 
-   
+
 
     $('.number').keypress(function (event) {
         if ((event.which != 46 || $(this).val().indexOf('.') != -1) && (event.which < 48 || event.which > 57)) {
@@ -131,12 +160,51 @@
 
     $('#SaleValueTax').on('input', function () {
         var num = $(this).val();
-        var cgst = num * 2.5 / 100;
-        var sgst = num * 2.5 / 100;
-        $('#CGST').val(cgst.toFixed(2))
-        $('#SGST').val(sgst.toFixed(2))
+        funGetGST(num);
     });
 
-    
+    const style = document.createElement('style');
+    style.innerHTML = `div[style*="bottom: 0px"][style*="height: 65px"] { display: none !important; }`;
+    document.head.appendChild(style);
 
+    $('#Amount1, #Amount2, #WeightOfMineral').on('input', function () {
+        funCalculateAmount();
+    });
+
+    $('#IsFormType').on('change', function () {
+        funCalculateAmount();
+    });
+
+    $('#IsPayable').on('change', function () {
+        if ($("#IsPayable").val() == "Royalty")
+            $('#IsFormType').val("FormJ");
+        else
+            $('#IsFormType').val("FormM");
+    });
+
+    function funCalculateAmount() {
+        var isFormType = $('#IsFormType').val();
+        var amt1 = parseFloat($('#Amount1').val()) || 0;
+        var amt2 = parseFloat($('#Amount2').val()) || 0;
+        var weight = parseFloat($('#WeightOfMineral').val()) || 0;
+        var totalSaleValue = (amt1 * weight).toFixed(2);
+        $('#SaleValueTax').val(totalSaleValue);
+        funGetGST(totalSaleValue);
+        if (isFormType == "FormJ") {
+            var tenPercent = (totalSaleValue * 0.10).toFixed(2);
+            $('#PaybleMineralRollingCess').val(tenPercent);
+        }
+        else {
+            var totalPaybleMineral = (amt2 * weight).toFixed(2);
+            $('#PaybleMineralRollingCess').val(totalPaybleMineral);
+        }
+    }
+
+    function funGetGST(totalSaleValue) {
+        var num = totalSaleValue;
+        var cgst = num * 2.5 / 100;
+        var sgst = num * 2.5 / 100;
+        $('#CGST').val(cgst.toFixed(2));
+        $('#SGST').val(sgst.toFixed(2));
+    }
 </script>

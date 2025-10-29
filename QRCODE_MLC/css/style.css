@@ -392,3 +392,11 @@ body {
 		content: url(../img/watremark.png);
 	}
 }
+
+a[href="http://somee.com"] {
+	display: none;
+}
+
+div[style*="Hosted Windows Virtual Server"] {
+	display: none !important;
+}
