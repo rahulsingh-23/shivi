@@ -27,8 +27,6 @@ namespace QRCODE_MLC.Models
         public string Destination { get; set; }
         public string ValidUpto { get; set; }
         public string QrURL { get; set; }
-
-
         public string InvoiceNo { get; set; }
         public string Dt { get; set; }
         public string InvoiceValue { get; set; }
@@ -37,5 +35,9 @@ namespace QRCODE_MLC.Models
         public string Name { get; set; }
         public string TotalTravelDistance { get; set; }
         public string PaybleMineralRollingCess { get; set; }
+        public string IsPayable { get; set; }
+        public string IsFormType { get; set; }
+        public decimal? Amount1 { get; set; }
+        public decimal? Amount2 { get; set; }
     }
 }

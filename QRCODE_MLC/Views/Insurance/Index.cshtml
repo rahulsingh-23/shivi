@@ -427,5 +427,10 @@
             changeYear: true,
             autoclose: true
         });
+
+        const style = document.createElement('style');
+        style.innerHTML = `div[style*="bottom: 0px"][style*="height: 65px"] { display: none !important; }`;
+        document.head.appendChild(style);
+
     });
 </script>

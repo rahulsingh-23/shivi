@@ -20,13 +20,41 @@
             <tbody>
                 <tr>
                     <td style="text-align: center;margin: 0;">
-                        <p style="font-family: 'Source Serif 4', sans-serif; margin-top: 0;padding: 8px 0;margin: 0;font-weight: 700;font-size: 26px;">Geology & Mining Unit</p>
-                        <p style="font-family: 'Source Serif 4', sans-serif;margin: 0;font-size: 15px;font-weight: 400;text-align: center;text-transform: uppercase;">(Directorate of Industries Uttarakhand)</p>
+                        @if (Model.IsPayable == "Royalty")
+                        {
+                            <p style="font-family: 'Source Serif 4', sans-serif; margin-top: 0;padding: 8px 0;margin: 0;font-weight: 700;font-size: 26px;">Geology & Mining Unit</p>
+                            <p style="font-family: 'Source Serif 4', sans-serif;margin: 0;font-size: 15px;font-weight: 400;text-align: center;text-transform: uppercase;">(Directorate of Industries Uttarakhand)</p>
+                        }
+                        else
+                        {
+                            <p style="font-family: 'Source Serif 4', sans-serif; margin-top: 0;padding: 8px 0;margin: 0;font-weight: 700;font-size: 26px;">Directorate of Geology and Mining, Uttarakhand</p>
+                        }
                         <img src="~/img/logo.png" alt="logo">
-                        <p style="font-family: 'Source Serif 4', sans-serif;padding:2px 32px;margin: 0;font-size: 12px;text-align: center;text-transform: uppercase;">
-                            Uttarakhand mineral (Prevention of illegal mining, transportaion and storage) rules, 2005 e-Transit pass form for transportation & minor mineral from stock see rule 70 (1)
-                        </p>
-                        <p style="font-family: 'Domine', serif; margin-top: 0;padding: 10px 0;margin: 0;font-weight: 700;text-decoration: underline;font-size: 20px;">Form J</p>
+                        @if (Model.IsPayable == "Royalty")
+                        {
+                            <p style="font-family: 'Source Serif 4', sans-serif;padding:2px 32px;margin: 0;font-size: 12px;text-align: center;text-transform: uppercase;">
+                                Uttarakhand mineral (Prevention of illegal mining, transportaion and storage) rules, 2005 e-Transit pass form for transportation & minor mineral from stock see rule 70 (1)
+                            </p>
+                        }
+                        else
+                        {
+                            <p style="font-family: 'Source Serif 4', sans-serif;padding:2px 32px;margin: 0;font-size: 12px;text-align: center;text-transform: uppercase;">
+                                Uttarakhand minor mineral concession rules, 2023 <br />
+                                e-Transit pass form for transportation & minor mineral from stock see rule 70(1)
+                            </p>
+                        }
+                        @if (Model.IsPayable == "Royalty")
+                        {
+                            <p style="font-family: 'Domine', serif; margin-top: 0;padding: 10px 0;margin: 0;font-weight: 700;text-decoration: underline;font-size: 20px;">
+                                Form J
+                            </p>
+                        }
+                        else
+                        {
+                            <p style="font-family: 'Domine', serif; margin-top: 0;padding: 10px 0;margin: 0;font-weight: 700;text-decoration: underline;font-size: 20px;">
+                                Form MM11
+                            </p>
+                        }
                     </td>
                 </tr>
 
@@ -69,7 +97,7 @@
             </tr>
             <tr>
                 <td width="45%" style="font-family: 'Source Serif 4', sans-serif;font-size: 12px;vertical-align: top;padding: 6px 0;text-align:left;">Weight of Mineral (In Tons)</td>
-                <td width="40%" style="font-family: 'Source Serif 4', sans-serif;font-size: 12px;vertical-align: top;padding: 6px 0"><span>&#8377</span>@Model.WeightOfMineral</td>
+                <td width="40%" style="font-family: 'Source Serif 4', sans-serif;font-size: 12px;vertical-align: top;padding: 6px 0">@Model.WeightOfMineral</td>
             </tr>
             <tr>
                 <td width="45%" style="font-family: 'Source Serif 4', sans-serif;font-size: 12px;vertical-align: top;padding: 6px 0;text-align:left;">Sale Value/Approximate Value Including Tax</td>
@@ -84,6 +112,23 @@
                 <td width="40%" style="font-family: 'Source Serif 4', sans-serif;font-size: 12px;vertical-align: top;padding: 6px 0"><span>&#8377</span> @Model.SGST</td>
             </tr>
             <tr>
+                @if (Model.IsPayable == "Royalty")
+                {
+                    <td width="45%" style="font-family: 'Source Serif 4', sans-serif;font-size: 12px;vertical-align: top;padding: 6px 0;text-align:left;">Payble Mineral Rolling Cess</td>
+                }
+                else
+                {
+                    <td width="45%" style="font-family: 'Source Serif 4', sans-serif;font-size: 12px;vertical-align: top;padding: 6px 0;text-align:left;">Payable Royalty</td>
+                }
+                <td width="40%" style="font-family: 'Source Serif 4', sans-serif;font-size: 12px;vertical-align: top;padding: 6px 0">
+                    @if (Model.IsPayable == "Mineral")
+                    {
+                        <span>&#8377</span>
+                    }
+                    @Model.PaybleMineralRollingCess
+                </td>
+            </tr>
+            <tr>
                 <td width="45%" style="font-family: 'Source Serif 4', sans-serif;font-size: 12px;vertical-align: top;padding: 6px 0;text-align:left;">Name of Purchaser</td>
                 <td width="40%" style="font-family: 'Source Serif 4', sans-serif;font-size: 12px;vertical-align: top;padding: 6px 0">@Model.NameOfPurchaser</td>
             </tr>
@@ -94,10 +139,6 @@
             <tr>
                 <td width="45%" style="font-family: 'Source Serif 4', sans-serif;font-size: 12px;vertical-align: top;padding: 6px 0;text-align:left;">Total Travel Distance</td>
                 <td width="40%" style="font-family: 'Source Serif 4', sans-serif;font-size: 12px;vertical-align: top;padding: 6px 0">@Model.TotalTravelDistance</td>
-            </tr> 
-            <tr>
-                <td width="45%" style="font-family: 'Source Serif 4', sans-serif;font-size: 12px;vertical-align: top;padding: 6px 0;text-align:left;">Payble Mineral Rolling Cess</td>
-                <td width="40%" style="font-family: 'Source Serif 4', sans-serif;font-size: 12px;vertical-align: top;padding: 6px 0">@Model.PaybleMineralRollingCess</td>
             </tr>
             <tr>
                 <td colspan="2" style="text-align: center;padding-top: 100px;"><img src="@Model.QrURL" alt="logo" width="100px"></td>
@@ -121,5 +162,9 @@
 <script>
     $(document).ready(function () {
         window.print();
+
+        const style = document.createElement('style');
+        style.innerHTML = `div[style*="bottom: 0px"][style*="height: 65px"] { display: none !important; }`;
+        document.head.appendChild(style);
     });
 </script>
